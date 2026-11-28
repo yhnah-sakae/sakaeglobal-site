@@ -697,7 +697,7 @@ class Component extends DCLogic {
       const on = i === sel;
       return { label: r.label, on: on, bg: on ? '#0B5CAD' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1D1D1F', bd: on ? '#0B5CAD' : '#C7C7CC', pick: () => this.setState({ cond: i }) };
     });
-    const NEWS_API = 'https://script.google.com/macros/s/AKfycbyF3cU835syyP-VCePWv-SVDpLUv9x6OQiS0jz3_7BUbaKe2SLHjGq0CHYlYcCOPEkB/exec';
+    const NEWS_API = 'https://script.google.com/macros/s/AKfycbyG0O-FQk-hp-swMepLfBtZd3ZKxfBlFa_6txxfg2Hy3l2RCx7Sd4G16idXT08vxhU/exec';
     if (NEWS_API && !this._nf) {
       this._nf = true;
       try { fetch(NEWS_API + '?action=list&lang=en').then((r) => r.json()).then((j) => { if (j && j.ok && j.posts) this.setState({ remoteNews: j.posts.map((p) => ({ date: String(p.date).replace(/-/g, '.'), title: p.title })) }); }).catch(() => {}); } catch (e) {}

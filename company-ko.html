@@ -511,7 +511,7 @@ class Component extends DCLogic {
     }
 
     const S = (pairs) => pairs.map((p) => ({ k: p[0], v: p[1] }));
-    const NEWS_API = 'https://script.google.com/macros/s/AKfycbyF3cU835syyP-VCePWv-SVDpLUv9x6OQiS0jz3_7BUbaKe2SLHjGq0CHYlYcCOPEkB/exec';
+    const NEWS_API = 'https://script.google.com/macros/s/AKfycbyG0O-FQk-hp-swMepLfBtZd3ZKxfBlFa_6txxfg2Hy3l2RCx7Sd4G16idXT08vxhU/exec';
     if (NEWS_API && !this._nf) {
       this._nf = true;
       try { fetch(NEWS_API + '?action=list&lang=ko').then((r) => r.json()).then((j) => { if (j && j.ok && j.posts) this.setState({ remoteNews: j.posts.map((p) => ({ date: String(p.date).replace(/-/g, '.'), title: p.title })) }); }).catch(() => {}); } catch (e) {}
