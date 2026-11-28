@@ -380,11 +380,11 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 </div>
 <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #D2D2D7">
 
-<li style="border-bottom: 1px solid #D2D2D7"><a href="news-zh.html" style="display: flex; gap: clamp(20px, 2.67vw, 32px); padding: 22px 0; text-decoration: none; color: #1D1D1F; flex-wrap: wrap"><time class="mut" style="min-width: 110px">2026.11.12</time><strong style="font-weight: 600">年末年初营业安排</strong></a></li>
-
 <li style="border-bottom: 1px solid #D2D2D7"><a href="news-zh.html" style="display: flex; gap: clamp(20px, 2.67vw, 32px); padding: 22px 0; text-decoration: none; color: #1D1D1F; flex-wrap: wrap"><time class="mut" style="min-width: 110px">2026.10.19</time><strong style="font-weight: 600">参加富山、福井展会</strong></a></li>
 
 <li style="border-bottom: 1px solid #D2D2D7"><a href="news-zh.html" style="display: flex; gap: clamp(20px, 2.67vw, 32px); padding: 22px 0; text-decoration: none; color: #1D1D1F; flex-wrap: wrap"><time class="mut" style="min-width: 110px">2026.09.03</time><strong style="font-weight: 600">在松山演示协作机器人和激光焊接机</strong></a></li>
+
+<li style="border-bottom: 1px solid #D2D2D7"><a href="news-zh.html" style="display: flex; gap: clamp(20px, 2.67vw, 32px); padding: 22px 0; text-decoration: none; color: #1D1D1F; flex-wrap: wrap"><time class="mut" style="min-width: 110px">2026.08.27</time><strong style="font-weight: 600">在广岛市、吴市展出产品</strong></a></li>
 
 </ul>
 </div>
@@ -696,13 +696,12 @@ class Component extends DCLogic {
       const on = i === sel;
       return { label: r.label, on: on, bg: on ? '#0B5CAD' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1D1D1F', bd: on ? '#0B5CAD' : '#C7C7CC', pick: () => this.setState({ cond: i }) };
     });
-    const NEWS_API = 'https://script.google.com/macros/s/AKfycbyFh9tbWZEB00ZYwCVkKzWnG3e6AvMgxGcLqifpfTPZEno5jNm5Ddn4AfXnrh6WQvA/exec';
+    const NEWS_API = 'https://script.google.com/macros/s/AKfycbyF3cU835syyP-VCePWv-SVDpLUv9x6OQiS0jz3_7BUbaKe2SLHjGq0CHYlYcCOPEkB/exec';
     if (NEWS_API && !this._nf) {
       this._nf = true;
       try { fetch(NEWS_API + '?action=list&lang=zh').then((r) => r.json()).then((j) => { if (j && j.ok && j.posts) this.setState({ remoteNews: j.posts.map((p) => ({ date: String(p.date).replace(/-/g, '.'), title: p.title })) }); }).catch(() => {}); } catch (e) {}
     }
     const all = [
-      { date: '2026.11.12', title: '年末年初营业安排' },
       { date: '2026.10.19', title: '参加富山、福井展会' },
       { date: '2026.09.03', title: '在松山演示协作机器人和激光焊接机', body: '9月2日，在松山市介绍了台车移动式、便携式协作机器人和 ASEA-2000W，并就接入现有生产线及安装空间接受了咨询。' },
       { date: '2026.08.27', title: '在广岛市、吴市展出产品', body: '在8月26、27日的展会上介绍了 ASEA-2000W、移动式和便携式协作机器人以及车轮挡。' },

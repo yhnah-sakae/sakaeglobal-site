@@ -191,16 +191,6 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 
 <article style="border-top: 1px solid #D2D2D7">
 <button type="button" class="nhead" aria-expanded="false" style="display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 2vw, 24px); align-items: baseline; width: 100%; padding: 22px 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer">
-<time class="mut" style="min-width: 100px">2026.11.12</time>
-<span style="font-size: clamp(16px, 1.58vw, 19px); font-weight: 700; flex: 1 1 300px">Year-end and New Year business hours</span>
-<span class="mut" style="font-size: 13px"></span>
-<span aria-hidden="true" style="font-size: clamp(16px, 1.67vw, 20px); color: #0B5CAD; width: 20px; text-align: center">+</span>
-</button>
-
-</article>
-
-<article style="border-top: 1px solid #D2D2D7">
-<button type="button" class="nhead" aria-expanded="false" style="display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 2vw, 24px); align-items: baseline; width: 100%; padding: 22px 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer">
 <time class="mut" style="min-width: 100px">2026.10.19</time>
 <span style="font-size: clamp(16px, 1.58vw, 19px); font-weight: 700; flex: 1 1 300px">Exhibited in Toyama and Fukui</span>
 <span class="mut" style="font-size: 13px"></span>
@@ -451,10 +441,9 @@ class Component extends DCLogic {
       } catch (x) {}
     }
 
-    const NEWS_API = 'https://script.google.com/macros/s/AKfycbyFh9tbWZEB00ZYwCVkKzWnG3e6AvMgxGcLqifpfTPZEno5jNm5Ddn4AfXnrh6WQvA/exec';
+    const NEWS_API = 'https://script.google.com/macros/s/AKfycbyF3cU835syyP-VCePWv-SVDpLUv9x6OQiS0jz3_7BUbaKe2SLHjGq0CHYlYcCOPEkB/exec';
     const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
     const defaults = [
-      { id: 'n9', date: '2026-11-12', title: 'Year-end and New Year business hours', body: 'We are open until 18:00 on December 28 and closed from December 29 to January 3, 2027. Replies to e-mail and fax resume from 13:00 on January 4. For urgent matters, please call 050-1753-9326.' },
       { id: 'n8', date: '2026-10-19', title: 'Exhibited in Toyama and Fukui', body: 'We exhibited in the Takaoka area of Toyama on October 2 and the Sabae area of Fukui on October 17, exchanging views with manufacturers on equipment investment and work efficiency.' },
       { id: 'n7', date: '2026-09-03', title: 'Cobot and laser welder demonstration in Matsuyama', body: 'On September 2 in Matsuyama we presented cart-mounted and portable collaborative robots and the ASEA-2000W. Visitors asked about integration into existing lines and installation space.' },
       { id: 'n6', date: '2026-08-27', title: 'Product exhibition in Hiroshima and Kure', body: 'At the August 26–27 exhibition we presented the ASEA-2000W, mobile and portable collaborative robots, and the car stopper.' },

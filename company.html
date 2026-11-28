@@ -258,11 +258,11 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <div class="row" style="justify-content: space-between; align-items: flex-end"><h2 class="h2">お知らせ</h2><a class="lk" href="news.html" style="padding: 12px 0">すべて​見る​ ›</a></div>
 <ul style="list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid #D2D2D7">
 
-<li style="border-bottom: 1px solid #D2D2D7"><a href="news.html" style="display: flex; gap: clamp(17px, 2.33vw, 28px); padding: 20px 0; text-decoration: none; color: #1D1D1F; flex-wrap: wrap"><time class="mut" style="min-width: 100px">2026.11.12</time><strong style="font-size: clamp(15px, 1.42vw, 17px)">年末年始の​営業日程</strong></a></li>
-
 <li style="border-bottom: 1px solid #D2D2D7"><a href="news.html" style="display: flex; gap: clamp(17px, 2.33vw, 28px); padding: 20px 0; text-decoration: none; color: #1D1D1F; flex-wrap: wrap"><time class="mut" style="min-width: 100px">2026.10.19</time><strong style="font-size: clamp(15px, 1.42vw, 17px)">富山・福井の​展示会に​出展</strong></a></li>
 
 <li style="border-bottom: 1px solid #D2D2D7"><a href="news.html" style="display: flex; gap: clamp(17px, 2.33vw, 28px); padding: 20px 0; text-decoration: none; color: #1D1D1F; flex-wrap: wrap"><time class="mut" style="min-width: 100px">2026.09.03</time><strong style="font-size: clamp(15px, 1.42vw, 17px)">松山で​協働ロボットと​レーザー溶接機を​実演</strong></a></li>
+
+<li style="border-bottom: 1px solid #D2D2D7"><a href="news.html" style="display: flex; gap: clamp(17px, 2.33vw, 28px); padding: 20px 0; text-decoration: none; color: #1D1D1F; flex-wrap: wrap"><time class="mut" style="min-width: 100px">2026.08.27</time><strong style="font-size: clamp(15px, 1.42vw, 17px)">広島市・呉市で​製品展示</strong></a></li>
 
 </ul>
 </div>
@@ -511,6 +511,11 @@ class Component extends DCLogic {
     }
 
     const S = (pairs) => pairs.map((p) => ({ k: p[0], v: p[1] }));
+    const NEWS_API = 'https://script.google.com/macros/s/AKfycbyF3cU835syyP-VCePWv-SVDpLUv9x6OQiS0jz3_7BUbaKe2SLHjGq0CHYlYcCOPEkB/exec';
+    if (NEWS_API && !this._nf) {
+      this._nf = true;
+      try { fetch(NEWS_API + '?action=list&lang=ja').then((r) => r.json()).then((j) => { if (j && j.ok && j.posts) this.setState({ remoteNews: j.posts.map((p) => ({ date: String(p.date).replace(/-/g, '.'), title: p.title })) }); }).catch(() => {}); } catch (e) {}
+    }
     const units = [
       ['製造・生産支援機器', 'レーザー切断機、\u200b溶接機、\u200b協働ロボットの\u200b選定と\u200b導入を\u200b支援します。\u200b工場の\u200b圧縮空気を\u200b扱う機器や、\u200b物流・駐車施設向けの\u200b衝撃吸収型輪留めも\u200b取り扱います。'],
       ['素材・部品・食料品の\u200b貿易', '日本の\u200b素材・部品、\u200bモーター、\u200bモーターコア、\u200bバッテリー、\u200b空調製品を\u200b扱います。\u200b食品分野では、\u200b日本の\u200b菓子・飲料などの\u200b海外販売にも\u200b取り組んでいます。'],
@@ -529,11 +534,11 @@ class Component extends DCLogic {
         ['関西営業所', '〒673-0032 兵庫県明石市立石2丁目4-13 1F'],
         ['電話', '050-1753-9326\u200b（代表）']
       ]).map((p, i) => { const m = ['', '', '', 'https://www.google.com/maps/search/?api=1&query=%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8F%88%E7%A9%82%E7%94%BA1%E4%B8%81%E7%9B%AE71', 'https://www.google.com/maps/search/?api=1&query=%E6%A0%83%E6%9C%A8%E7%9C%8C%E5%AE%87%E9%83%BD%E5%AE%AE%E5%B8%82%E4%BB%8A%E6%B3%893%E4%B8%81%E7%9B%AE10-8', 'https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E6%98%8E%E7%9F%B3%E5%B8%82%E7%AB%8B%E7%9F%B32%E4%B8%81%E7%9B%AE4-13'][i] || ''; return { k: p.k, v: p.v, isMap: !!m, noMap: !m, map: m }; }),
-      news: [
-        { date: '2026.11.12', title: '年末年始の\u200b営業日程' },
+      news: ((this.state || {}).remoteNews || [
         { date: '2026.10.19', title: '富山・福井の\u200b展示会に\u200b出展' },
-        { date: '2026.09.03', title: '松山で\u200b協働ロボットと\u200bレーザー溶接機を\u200b実演' }
-      ],
+        { date: '2026.09.03', title: '松山で\u200b協働ロボットと\u200bレーザー溶接機を\u200b実演' },
+        { date: '2026.08.27', title: '広島市・呉市で\u200b製品展示' }
+      ]).slice(0, 3),
       careers: S([
         ['仕事内容', '製造現場を\u200b訪ね、\u200b溶接機・加工機・協働ロボットの\u200b導入や\u200b入替えを\u200b提案します。\u200b納入後も\u200bお客様を\u200b担当し、\u200b点検や\u200b修理、\u200bメンテナンスの\u200b手配を\u200b行います。'],
         ['求める人物像', 'お客様の\u200b話に\u200b耳を\u200b傾け、\u200b周囲と\u200b協力しながら\u200b自分で\u200b考えて\u200b動ける\u200b方を\u200b歓迎します。\u200b選考では、\u200bこれから\u200b学びたい\u200bことや\u200b挑戦したい\u200b仕事に\u200bついても\u200b伺います。'],

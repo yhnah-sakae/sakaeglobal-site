@@ -190,16 +190,6 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 
 <article style="border-top: 1px solid #D2D2D7">
 <button type="button" class="nhead" aria-expanded="false" style="display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 2vw, 24px); align-items: baseline; width: 100%; padding: 22px 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer">
-<time class="mut" style="min-width: 100px">2026.11.12</time>
-<span style="font-size: clamp(16px, 1.58vw, 19px); font-weight: 700; flex: 1 1 300px">연말연시 영업 일정</span>
-<span class="mut" style="font-size: 13px"></span>
-<span aria-hidden="true" style="font-size: clamp(16px, 1.67vw, 20px); color: #0B5CAD; width: 20px; text-align: center">+</span>
-</button>
-
-</article>
-
-<article style="border-top: 1px solid #D2D2D7">
-<button type="button" class="nhead" aria-expanded="false" style="display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 2vw, 24px); align-items: baseline; width: 100%; padding: 22px 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer">
 <time class="mut" style="min-width: 100px">2026.10.19</time>
 <span style="font-size: clamp(16px, 1.58vw, 19px); font-weight: 700; flex: 1 1 300px">도야마·후쿠이 전시회 출품</span>
 <span class="mut" style="font-size: 13px"></span>
@@ -450,10 +440,9 @@ class Component extends DCLogic {
       } catch (x) {}
     }
 
-    const NEWS_API = 'https://script.google.com/macros/s/AKfycbyFh9tbWZEB00ZYwCVkKzWnG3e6AvMgxGcLqifpfTPZEno5jNm5Ddn4AfXnrh6WQvA/exec';
+    const NEWS_API = 'https://script.google.com/macros/s/AKfycbyF3cU835syyP-VCePWv-SVDpLUv9x6OQiS0jz3_7BUbaKe2SLHjGq0CHYlYcCOPEkB/exec';
     const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
     const defaults = [
-      { id: 'n9', date: '2026-11-12', title: '연말연시 영업 일정', body: '연내에는 12월 28일 18시까지 영업하고, 12월 29일부터 2027년 1월 3일까지 휴업합니다. 메일·팩스 회신은 1월 4일 13시부터 순차적으로 재개합니다. 긴급 연락은 대표 전화 050-1753-9326으로 부탁드립니다.' },
       { id: 'n8', date: '2026-10-19', title: '도야마·후쿠이 전시회 출품', body: '10월 2일은 도야마현 다카오카 지역, 17일은 후쿠이현 사바에 지역에 출품했습니다. 제조 현장 여러분과 설비 도입과 작업 효율에 대해 의견을 나누었습니다.' },
       { id: 'n7', date: '2026-09-03', title: '마쓰야마에서 협동 로봇과 레이저 용접기 시연', body: '9월 2일, 마쓰야마시에서 대차 이동형·포터블식 협동 로봇과 ASEA-2000W를 소개했습니다. 기존 라인 편입과 설치 공간에 대한 상담을 받았습니다.' },
       { id: 'n6', date: '2026-08-27', title: '히로시마시·구레시에서 제품 전시', body: '8월 26·27일 전시회에서는 ASEA-2000W, 이동형·포터블식 협동 로봇, 카스토퍼를 소개했습니다.' },

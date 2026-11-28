@@ -190,16 +190,6 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 
 <article style="border-top: 1px solid #D2D2D7">
 <button type="button" class="nhead" aria-expanded="false" style="display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 2vw, 24px); align-items: baseline; width: 100%; padding: 22px 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer">
-<time class="mut" style="min-width: 100px">2026.11.12</time>
-<span style="font-size: clamp(16px, 1.58vw, 19px); font-weight: 700; flex: 1 1 300px">年末年始の​営業日程</span>
-<span class="mut" style="font-size: 13px"></span>
-<span aria-hidden="true" style="font-size: clamp(16px, 1.67vw, 20px); color: #0B5CAD; width: 20px; text-align: center">+</span>
-</button>
-
-</article>
-
-<article style="border-top: 1px solid #D2D2D7">
-<button type="button" class="nhead" aria-expanded="false" style="display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 2vw, 24px); align-items: baseline; width: 100%; padding: 22px 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer">
 <time class="mut" style="min-width: 100px">2026.10.19</time>
 <span style="font-size: clamp(16px, 1.58vw, 19px); font-weight: 700; flex: 1 1 300px">富山・福井の​展示会に​出展</span>
 <span class="mut" style="font-size: 13px"></span>
@@ -450,10 +440,9 @@ class Component extends DCLogic {
       } catch (x) {}
     }
 
-    const NEWS_API = 'https://script.google.com/macros/s/AKfycbyFh9tbWZEB00ZYwCVkKzWnG3e6AvMgxGcLqifpfTPZEno5jNm5Ddn4AfXnrh6WQvA/exec';
+    const NEWS_API = 'https://script.google.com/macros/s/AKfycbyF3cU835syyP-VCePWv-SVDpLUv9x6OQiS0jz3_7BUbaKe2SLHjGq0CHYlYcCOPEkB/exec';
     const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
     const defaults = [
-      { id: 'n9', date: '2026-11-12', title: '年末年始の\u200b営業日程', body: '年内は\u200b12月28日18時まで\u200b営業し、\u200b12月29日から\u200b2027年1月3日まで\u200b休業します。\u200bメール・FAXへの\u200b回答は\u200b1月4日13時より\u200b順次再開します。\u200b緊急の\u200bご連絡は\u200b代表電話 050-1753-9326 へ\u200bお願いします。' },
       { id: 'n8', date: '2026-10-19', title: '富山・福井の\u200b展示会に\u200b出展', body: '10月2日は\u200b富山県高岡エリア、\u200b17日は\u200b福井県鯖江エリアに\u200b出展しました。\u200b製造現場の\u200b皆様と\u200b設備導入や\u200b作業効率に\u200bついて\u200b意見を\u200b交わしました。' },
       { id: 'n7', date: '2026-09-03', title: '松山で\u200b協働ロボットと\u200bレーザー溶接機を\u200b実演', body: '9月2日、\u200b松山市で\u200b台車移動型・ポータブル式の\u200b協働ロボットと\u200bASEA-2000Wを\u200b紹介しました。\u200b既設ラインへの\u200b組込みや\u200b設置スペースに\u200bついて\u200bご相談を\u200bいただきました。' },
       { id: 'n6', date: '2026-08-27', title: '広島市・呉市で\u200b製品展示', body: '8月26・27日の\u200b展示会では\u200bASEA-2000W、\u200b移動型・ポータブル式の\u200b協働ロボット、\u200bカーストッパーを\u200b紹介しました。' },

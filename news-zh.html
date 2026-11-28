@@ -190,16 +190,6 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 
 <article style="border-top: 1px solid #D2D2D7">
 <button type="button" class="nhead" aria-expanded="false" style="display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 2vw, 24px); align-items: baseline; width: 100%; padding: 22px 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer">
-<time class="mut" style="min-width: 100px">2026.11.12</time>
-<span style="font-size: clamp(16px, 1.58vw, 19px); font-weight: 700; flex: 1 1 300px">年末年初营业安排</span>
-<span class="mut" style="font-size: 13px"></span>
-<span aria-hidden="true" style="font-size: clamp(16px, 1.67vw, 20px); color: #0B5CAD; width: 20px; text-align: center">+</span>
-</button>
-
-</article>
-
-<article style="border-top: 1px solid #D2D2D7">
-<button type="button" class="nhead" aria-expanded="false" style="display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 2vw, 24px); align-items: baseline; width: 100%; padding: 22px 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer">
 <time class="mut" style="min-width: 100px">2026.10.19</time>
 <span style="font-size: clamp(16px, 1.58vw, 19px); font-weight: 700; flex: 1 1 300px">参加富山、福井展会</span>
 <span class="mut" style="font-size: 13px"></span>
@@ -450,10 +440,9 @@ class Component extends DCLogic {
       } catch (x) {}
     }
 
-    const NEWS_API = 'https://script.google.com/macros/s/AKfycbyFh9tbWZEB00ZYwCVkKzWnG3e6AvMgxGcLqifpfTPZEno5jNm5Ddn4AfXnrh6WQvA/exec';
+    const NEWS_API = 'https://script.google.com/macros/s/AKfycbyF3cU835syyP-VCePWv-SVDpLUv9x6OQiS0jz3_7BUbaKe2SLHjGq0CHYlYcCOPEkB/exec';
     const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
     const defaults = [
-      { id: 'n9', date: '2026-11-12', title: '年末年初营业安排', body: '年内营业至12月28日18时，12月29日至2027年1月3日休息。邮件、传真的回复自1月4日13时起依次恢复。紧急联系请致电总机 050-1753-9326。' },
       { id: 'n8', date: '2026-10-19', title: '参加富山、福井展会', body: '10月2日在富山县高冈地区、17日在福井县鲭江地区参展，与制造现场的各位就设备导入和作业效率交换了意见。' },
       { id: 'n7', date: '2026-09-03', title: '在松山演示协作机器人和激光焊接机', body: '9月2日，在松山市介绍了台车移动式、便携式协作机器人和 ASEA-2000W，并就接入现有生产线及安装空间接受了咨询。' },
       { id: 'n6', date: '2026-08-27', title: '在广岛市、吴市展出产品', body: '在8月26、27日的展会上介绍了 ASEA-2000W、移动式和便携式协作机器人以及车轮挡。' },
