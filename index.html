@@ -120,6 +120,13 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .mlang{display:block}
 .langtxt{display:none !important}
 .nhead:hover span{color:#0B5CAD}
+.nphs{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin:0 0 18px}
+.nphb{display:block;padding:0;border:0;margin:0;min-width:0;background:#EDEDF0;border-radius:12px;overflow:hidden;cursor:zoom-in}
+.nphb img{display:block;width:100%;height:100%;object-fit:cover}
+.nphb:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
+.nzoom{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.nzoom img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.nzx{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#1D1D1F;font-size: clamp(21px, 2.17vw, 26px);line-height:1;cursor:pointer}
 .mnav summary,.mlang summary{display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 8px;border-radius:12px;box-sizing:border-box}
 .mnav summary:hover,.mlang summary:hover,.mnav[open] summary,.mlang[open] summary{background:#EDEDF0}
 .drop{position:absolute;right:0;top:54px;z-index:20;display:flex;flex-direction:column;min-width:230px;padding:8px;background:#FFFFFF;border:1px solid #D2D2D7;border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.18)}
@@ -379,12 +386,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <a class="lk" href="news.html" style="padding: 12px 0">すべて​見る​ ›</a>
 </div>
 <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #D2D2D7">
-
-<li style="border-bottom: 1px solid #D2D2D7"><a href="news.html" style="display: flex; gap: clamp(20px, 2.67vw, 32px); padding: 22px 0; text-decoration: none; color: #1D1D1F; flex-wrap: wrap"><time class="mut" style="min-width: 110px">2026.10.19</time><strong style="font-weight: 600">富山・福井の​展示会に​出展</strong></a></li>
-
-<li style="border-bottom: 1px solid #D2D2D7"><a href="news.html" style="display: flex; gap: clamp(20px, 2.67vw, 32px); padding: 22px 0; text-decoration: none; color: #1D1D1F; flex-wrap: wrap"><time class="mut" style="min-width: 110px">2026.09.03</time><strong style="font-weight: 600">松山で​協働ロボットと​レーザー溶接機を​実演</strong></a></li>
-
-<li style="border-bottom: 1px solid #D2D2D7"><a href="news.html" style="display: flex; gap: clamp(20px, 2.67vw, 32px); padding: 22px 0; text-decoration: none; color: #1D1D1F; flex-wrap: wrap"><time class="mut" style="min-width: 110px">2026.08.27</time><strong style="font-weight: 600">広島市・呉市で​製品展示</strong></a></li>
+<p class="mut" role="status" style="margin: 0; padding: 22px 0">お知らせを​読み込んでいます…</p>
 
 </ul>
 </div>
@@ -607,6 +609,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <a class="lk" href="news.html" style="padding: 12px 0">すべて&#8203;見る&#8203; ›</a>
 </div>
 <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #D2D2D7">
+<template data-if="newsLoading"><p class="mut" role="status" style="margin: 0; padding: 22px 0">お知らせを&#8203;読み込んでいます…</p></template>
 <template data-for="news" data-as="n">
 <li style="border-bottom: 1px solid #D2D2D7"><a href="news.html" style="display: flex; gap: clamp(20px, 2.67vw, 32px); padding: 22px 0; text-decoration: none; color: #1D1D1F; flex-wrap: wrap"><time class="mut" style="min-width: 110px">{{n.date}}</time><strong style="font-weight: 600">{{n.title}}</strong></a></li>
 </template>
@@ -697,16 +700,30 @@ class Component extends DCLogic {
       return { label: r.label, on: on, bg: on ? '#0B5CAD' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1D1D1F', bd: on ? '#0B5CAD' : '#C7C7CC', pick: () => this.setState({ cond: i }) };
     });
     const NEWS_API = 'https://script.google.com/macros/s/AKfycbyG0O-FQk-hp-swMepLfBtZd3ZKxfBlFa_6txxfg2Hy3l2RCx7Sd4G16idXT08vxhU/exec';
-    if (NEWS_API && !this._nf) {
-      this._nf = true;
-      try { fetch(NEWS_API + '?action=list&lang=ja').then((r) => r.json()).then((j) => { if (j && j.ok && j.posts) this.setState({ remoteNews: j.posts.map((p) => ({ date: String(p.date).replace(/-/g, '.'), title: p.title })) }); }).catch(() => {}); } catch (e) {}
-    }
     const all = [
       { date: '2026.10.19', title: '富山・福井の\u200b展示会に\u200b出展' },
       { date: '2026.09.03', title: '松山で\u200b協働ロボットと\u200bレーザー溶接機を\u200b実演', body: '9月2日、\u200b松山市で\u200b台車移動型・ポータブル式の\u200b協働ロボットと\u200bASEA-2000Wを\u200b紹介しました。\u200b既設ラインへの\u200b組込みや\u200b設置スペースに\u200bついて\u200bご相談を\u200bいただきました。' },
       { date: '2026.08.27', title: '広島市・呉市で\u200b製品展示', body: '8月26・27日の\u200b展示会では\u200bASEA-2000W、\u200b移動型・ポータブル式の\u200b協働ロボット、\u200bカーストッパーを\u200b紹介しました。' },
       { date: '2026.07.16', title: '福島市で\u200b協働ロボットを\u200b実演', body: '7月15日に\u200bファイバーレーザー溶接機と\u200b協働ロボットの\u200b実機を\u200b展示し、\u200bレーザー加工機の\u200b導入相談を\u200b行いました。' }
     ];
+    const NEWS_DEFAULTS = all;
+    if (!this._nf) {
+      this._nf = true;
+      this._nc = null;
+      try { const c = JSON.parse(localStorage.getItem('sg_news_ja') || 'null'); if (c && c.length) this._nc = c; } catch (e) {}
+      if (NEWS_API) {
+        const fail = () => { if (!(this.state || {}).newsList) this.setState({ newsFail: true }); };
+        try {
+          fetch(NEWS_API + '?action=list&lang=ja').then((r) => r.json()).then((j) => {
+            if (j && j.ok && j.posts) { this.setState({ newsList: j.posts, newsFail: false }); try { localStorage.setItem('sg_news_ja', JSON.stringify(j.posts)); } catch (e) {} } else fail();
+          }).catch(fail);
+        } catch (e) { fail(); }
+        setTimeout(fail, 12000);
+      }
+    }
+    const _ns = this.state || {};
+    const newsLive = _ns.newsList || this._nc || ((_ns.newsFail || !NEWS_API) ? NEWS_DEFAULTS : null);
+    const newsLoading = !newsLive;
     return {
       conds: conds,
       slides: [
@@ -723,7 +740,7 @@ class Component extends DCLogic {
         { href: 'stopper.html', maker: '', title: '衝撃吸収型カーストッパー', short: '駐車時に\u200bタイヤが\u200b当たる\u200b衝撃を\u200b和らげる\u200b輪留め', img: B('3101c7afdc686666240d270785270676'), alt: '黒い\u200bローラーを\u200b備えた\u200b黄色の\u200bCSJ-N-SBカーストッパー' },
         { href: 'separator.html', maker: '', title: '圧縮空気用セパレーター', short: 'メンテナンスフリー\u200b（フィルター交換不要）', img: B('dad52e669e99a47cd2400ac90ddcb0bf'), alt: 'TESLLON iA03' }
       ],
-      news: ((this.state || {}).remoteNews || all).slice(0, 3),
+      news: (newsLive || []).slice(0, 3).map((x) => ({ date: String(x.date).replace(/-/g, '.'), title: x.title })), newsLoading: newsLoading,
       topics: ['お見積もり・ご注文', '補助金相談', 'テスト加工・デモ', 'カタログ請求']
     
     };

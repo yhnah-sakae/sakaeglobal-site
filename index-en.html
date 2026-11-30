@@ -120,6 +120,13 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .mlang{display:block}
 .langtxt{display:none !important}
 .nhead:hover span{color:#0B5CAD}
+.nphs{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin:0 0 18px}
+.nphb{display:block;padding:0;border:0;margin:0;min-width:0;background:#EDEDF0;border-radius:12px;overflow:hidden;cursor:zoom-in}
+.nphb img{display:block;width:100%;height:100%;object-fit:cover}
+.nphb:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
+.nzoom{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.nzoom img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.nzx{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#1D1D1F;font-size: clamp(21px, 2.17vw, 26px);line-height:1;cursor:pointer}
 .mnav summary,.mlang summary{display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 8px;border-radius:12px;box-sizing:border-box}
 .mnav summary:hover,.mlang summary:hover,.mnav[open] summary,.mlang[open] summary{background:#EDEDF0}
 .drop{position:absolute;right:0;top:54px;z-index:20;display:flex;flex-direction:column;min-width:230px;padding:8px;background:#FFFFFF;border:1px solid #D2D2D7;border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.18)}
@@ -380,12 +387,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <a class="lk" href="news-en.html" style="padding: 12px 0">View all ›</a>
 </div>
 <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #D2D2D7">
-
-<li style="border-bottom: 1px solid #D2D2D7"><a href="news-en.html" style="display: flex; gap: clamp(20px, 2.67vw, 32px); padding: 22px 0; text-decoration: none; color: #1D1D1F; flex-wrap: wrap"><time class="mut" style="min-width: 110px">2026.10.19</time><strong style="font-weight: 600">Exhibited in Toyama and Fukui</strong></a></li>
-
-<li style="border-bottom: 1px solid #D2D2D7"><a href="news-en.html" style="display: flex; gap: clamp(20px, 2.67vw, 32px); padding: 22px 0; text-decoration: none; color: #1D1D1F; flex-wrap: wrap"><time class="mut" style="min-width: 110px">2026.09.03</time><strong style="font-weight: 600">Cobot and laser welder demonstration in Matsuyama</strong></a></li>
-
-<li style="border-bottom: 1px solid #D2D2D7"><a href="news-en.html" style="display: flex; gap: clamp(20px, 2.67vw, 32px); padding: 22px 0; text-decoration: none; color: #1D1D1F; flex-wrap: wrap"><time class="mut" style="min-width: 110px">2026.08.27</time><strong style="font-weight: 600">Product exhibition in Hiroshima and Kure</strong></a></li>
+<p class="mut" role="status" style="margin: 0; padding: 22px 0">Loading news…</p>
 
 </ul>
 </div>
@@ -608,6 +610,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <a class="lk" href="news-en.html" style="padding: 12px 0">View all ›</a>
 </div>
 <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #D2D2D7">
+<template data-if="newsLoading"><p class="mut" role="status" style="margin: 0; padding: 22px 0">Loading news…</p></template>
 <template data-for="news" data-as="n">
 <li style="border-bottom: 1px solid #D2D2D7"><a href="news-en.html" style="display: flex; gap: clamp(20px, 2.67vw, 32px); padding: 22px 0; text-decoration: none; color: #1D1D1F; flex-wrap: wrap"><time class="mut" style="min-width: 110px">{{n.date}}</time><strong style="font-weight: 600">{{n.title}}</strong></a></li>
 </template>
@@ -698,16 +701,30 @@ class Component extends DCLogic {
       return { label: r.label, on: on, bg: on ? '#0B5CAD' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1D1D1F', bd: on ? '#0B5CAD' : '#C7C7CC', pick: () => this.setState({ cond: i }) };
     });
     const NEWS_API = 'https://script.google.com/macros/s/AKfycbyG0O-FQk-hp-swMepLfBtZd3ZKxfBlFa_6txxfg2Hy3l2RCx7Sd4G16idXT08vxhU/exec';
-    if (NEWS_API && !this._nf) {
-      this._nf = true;
-      try { fetch(NEWS_API + '?action=list&lang=en').then((r) => r.json()).then((j) => { if (j && j.ok && j.posts) this.setState({ remoteNews: j.posts.map((p) => ({ date: String(p.date).replace(/-/g, '.'), title: p.title })) }); }).catch(() => {}); } catch (e) {}
-    }
     const all = [
       { date: '2026.10.19', title: 'Exhibited in Toyama and Fukui' },
       { date: '2026.09.03', title: 'Cobot and laser welder demonstration in Matsuyama', body: 'On September 2 in Matsuyama we presented cart-mounted and portable collaborative robots and the ASEA-2000W. Visitors asked about integration into existing lines and installation space.' },
       { date: '2026.08.27', title: 'Product exhibition in Hiroshima and Kure', body: 'At the August 26–27 exhibition we presented the ASEA-2000W, mobile and portable collaborative robots, and the car stopper.' },
       { date: '2026.07.16', title: 'Cobot demonstration in Fukushima', body: 'On July 15 we exhibited a fiber laser welder and a collaborative robot and held consultations on laser machine installation.' }
     ];
+    const NEWS_DEFAULTS = all;
+    if (!this._nf) {
+      this._nf = true;
+      this._nc = null;
+      try { const c = JSON.parse(localStorage.getItem('sg_news_en') || 'null'); if (c && c.length) this._nc = c; } catch (e) {}
+      if (NEWS_API) {
+        const fail = () => { if (!(this.state || {}).newsList) this.setState({ newsFail: true }); };
+        try {
+          fetch(NEWS_API + '?action=list&lang=en').then((r) => r.json()).then((j) => {
+            if (j && j.ok && j.posts) { this.setState({ newsList: j.posts, newsFail: false }); try { localStorage.setItem('sg_news_en', JSON.stringify(j.posts)); } catch (e) {} } else fail();
+          }).catch(fail);
+        } catch (e) { fail(); }
+        setTimeout(fail, 12000);
+      }
+    }
+    const _ns = this.state || {};
+    const newsLive = _ns.newsList || this._nc || ((_ns.newsFail || !NEWS_API) ? NEWS_DEFAULTS : null);
+    const newsLoading = !newsLive;
     return {
       conds: conds,
       slides: [
@@ -724,7 +741,7 @@ class Component extends DCLogic {
         { href: 'stopper-en.html', maker: '', title: 'Shock-absorbing car stopper', short: 'A wheel stop that softens the impact of the tire when parking', img: B('3101c7afdc686666240d270785270676'), alt: 'Yellow CSJ-N-SB car stopper with a black roller' },
         { href: 'separator-en.html', maker: '', title: 'Compressed-air separator', short: 'Maintenance-free (no filter replacement)', img: B('dad52e669e99a47cd2400ac90ddcb0bf'), alt: 'TESLLON iA03' }
       ],
-      news: ((this.state || {}).remoteNews || all).slice(0, 3),
+      news: (newsLive || []).slice(0, 3).map((x) => ({ date: String(x.date).replace(/-/g, '.'), title: x.title })), newsLoading: newsLoading,
       topics: ['Quotations and orders', 'Subsidy consultation', 'Test cuts and demos', 'Request a catalog']
     
     };
