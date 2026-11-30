@@ -121,8 +121,12 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .langtxt{display:none !important}
 .nhead:hover span{color:#0B5CAD}
 .nphs{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin:0 0 18px}
-.nph{display:block;height:340px;width:auto;min-width:120px;max-width:100%;border-radius:12px;background:#EDEDF0}
-@media (max-width:700px){.nph{height:auto;width:100%;max-height:80vh;object-fit:contain;background:none}}
+.nphb{display:block;padding:0;border:0;margin:0;min-width:0;background:#EDEDF0;border-radius:12px;overflow:hidden;cursor:zoom-in}
+.nphb img{display:block;width:100%;height:100%;object-fit:cover}
+.nphb:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
+.nzoom{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.nzoom img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.nzx{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#1D1D1F;font-size: clamp(21px, 2.17vw, 26px);line-height:1;cursor:pointer}
 .mnav summary,.mlang summary{display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 8px;border-radius:12px;box-sizing:border-box}
 .mnav summary:hover,.mlang summary:hover,.mnav[open] summary,.mlang[open] summary{background:#EDEDF0}
 .drop{position:absolute;right:0;top:54px;z-index:20;display:flex;flex-direction:column;min-width:230px;padding:8px;background:#FFFFFF;border:1px solid #D2D2D7;border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.18)}
@@ -275,6 +279,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 </div>
 </div>
 </section>
+
 </main>
 <footer class="foot pale" style="font-size: 13px; color: #5F5F64">
 <div class="wrap" style="padding-top: clamp(24px, 4vw, 48px); padding-bottom: 20px">
@@ -374,9 +379,10 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <template data-if="n.hasPhotos">
 <div class="nphs">
 <template data-for="n.photos" data-as="ph">
-<img class="nph" src="{{ph.src}}" alt="{{ph.alt}}">
+<button type="button" class="nphb" onClick="{{ph.zoom}}" style="flex: {{ph.grow}} 1 {{ph.basis}}; max-width: {{ph.maxw}}; aspect-ratio: {{ph.ar}}"><img src="{{ph.src}}" alt="{{ph.alt}}"></button>
 </template>
 </div>
+<p class="mut" style="margin: -8px 0 16px; font-size: 13px">Select a photo to view it larger.</p>
 <template data-if="n.phNote">
 <p class="mut" role="status" style="margin: 10px 0 0; font-size: 13px">{{n.phNoteText}}</p>
 </template>
@@ -389,6 +395,12 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 </div>
 </div>
 </section>
+<template data-if="zoomOpen">
+<div class="nzoom" role="dialog" aria-modal="true" onClick="{{zoomClose}}">
+<img src="{{zoomSrc}}" alt="{{zoomAlt}}">
+<button type="button" class="nzx" aria-label="Close photo" onClick="{{zoomClose}}">×</button>
+</div>
+</template>
 </main>
 <footer class="foot pale" style="font-size: 13px; color: #5F5F64">
 <div class="wrap" style="padding-top: clamp(24px, 4vw, 48px); padding-bottom: 20px">
@@ -460,6 +472,8 @@ class Component extends DCLogic {
     const st = this.state || {};
     if (!this._ph) this._ph = {};
     if (!this._ps) this._ps = {};
+    if (!this._ar) this._ar = {};
+    if (!this._key && typeof window !== 'undefined') { this._key = true; window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (this.state || {}).zoom) this.setState({ zoom: null }); }); }
     if (NEWS_API && !this._loaded) {
       this._loaded = true;
       try { fetch(NEWS_API + '?action=list&lang=en').then((r) => r.json()).then((j) => { if (j && j.ok && j.posts) this.setState({ list: j.posts }); }).catch(() => {}); } catch (e) {}
@@ -470,16 +484,17 @@ class Component extends DCLogic {
         if (this._ps[id] === 'ok' || this._ps[id] === 'loading' || !NEWS_API) return;
         this._ps[id] = 'loading';
         const fail = () => { this._ps[id] = 'error'; this.setState({ tick: Date.now() }); };
-        try { fetch(NEWS_API + '?action=photo&id=' + encodeURIComponent(id)).then((r) => r.json()).then((j) => { if (j && j.ok && j.data) { this._ph[id] = j.data; this._ps[id] = 'ok'; this.setState({ tick: Date.now() }); } else fail(); }).catch(fail); } catch (e) { fail(); }
+        try { fetch(NEWS_API + '?action=photo&id=' + encodeURIComponent(id)).then((r) => r.json()).then((j) => { if (j && j.ok && j.data) { this._ph[id] = j.data; this._ps[id] = 'ok'; this.setState({ tick: Date.now() }); try { const im = new Image(); im.onload = () => { if (im.naturalWidth && im.naturalHeight) { this._ar[id] = im.naturalWidth / im.naturalHeight; this.setState({ tick: Date.now() }); } }; im.src = j.data; } catch (e2) {} } else fail(); }).catch(fail); } catch (e) { fail(); }
       });
     };
     return {
+      zoomOpen: !!st.zoom, zoomSrc: st.zoom ? st.zoom.src : BLANK, zoomAlt: st.zoom ? st.zoom.alt : '', zoomClose: () => this.setState({ zoom: null }),
       items: list.map((n) => {
         const open = st.openId === n.id;
         return {
           title: n.title, body: n.body, dateText: String(n.date).replace(/-/g, '.'),
           hasPhotos: !!(n.photos && n.photos.length),
-          photos: (n.photos || []).map((id, i) => ({ src: this._ph[id] || BLANK, alt: n.title + ' photo ' + (i + 1) })),
+          photos: (n.photos || []).map((id, i) => { const ar = Math.min(3, Math.max(0.4, this._ar[id] || 1.5)); const alt = n.title + ' photo ' + (i + 1); return { src: this._ph[id] || BLANK, alt: alt, ar: ar.toFixed(3), grow: ar.toFixed(3), basis: Math.round(ar * 200) + 'px', maxw: Math.round(ar * 320) + 'px', zoom: () => { if (this._ph[id]) this.setState({ zoom: { src: this._ph[id], alt: alt } }); } }; }),
           phNote: (n.photos || []).some((id) => this._ps[id] === 'loading' || this._ps[id] === 'error'),
           phNoteText: (n.photos || []).some((id) => this._ps[id] === 'error') ? 'Some photos could not be loaded. Please try opening this item again later.' : 'Loading photos…',
           open: open, openText: open ? 'true' : 'false', mark: open ? '−' : '+', badge: (n.photos || []).length ? 'Photos' : '',
