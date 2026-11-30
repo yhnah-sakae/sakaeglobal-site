@@ -120,6 +120,9 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .mlang{display:block}
 .langtxt{display:none !important}
 .nhead:hover span{color:#0B5CAD}
+.nphs{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin:0 0 18px}
+.nph{display:block;height:340px;width:auto;min-width:120px;max-width:100%;border-radius:12px;background:#EDEDF0}
+@media (max-width:700px){.nph{height:auto;width:100%;max-height:80vh;object-fit:contain;background:none}}
 .mnav summary,.mlang summary{display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 8px;border-radius:12px;box-sizing:border-box}
 .mnav summary:hover,.mlang summary:hover,.mnav[open] summary,.mlang[open] summary{background:#EDEDF0}
 .drop{position:absolute;right:0;top:54px;z-index:20;display:flex;flex-direction:column;min-width:230px;padding:8px;background:#FFFFFF;border:1px solid #D2D2D7;border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.18)}
@@ -367,17 +370,17 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 </button>
 <template data-if="n.open">
 <div style="padding: 0 0 clamp(16px, 2vw, 24px)">
-<p style="margin: 0; font-size: 16px; color: #424245; white-space: pre-line">{{n.body}}</p>
 <template data-if="n.hasPhotos">
-<div class="g3" style="margin-top: 16px; gap: 10px">
+<div class="nphs">
 <template data-for="n.photos" data-as="ph">
-<img src="{{ph.src}}" alt="{{ph.alt}}" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: #EDEDF0">
+<img class="nph" src="{{ph.src}}" alt="{{ph.alt}}">
 </template>
 </div>
 <template data-if="n.phNote">
 <p class="mut" role="status" style="margin: 10px 0 0; font-size: 13px">{{n.phNoteText}}</p>
 </template>
 </template>
+<p style="margin: 0; font-size: 16px; color: #424245; white-space: pre-line">{{n.body}}</p>
 </div>
 </template>
 </article>
